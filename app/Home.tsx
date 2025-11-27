@@ -2,6 +2,9 @@ import { Background } from "@react-navigation/elements";
 import { useState } from "react";
 import { Button, Platform, Text, TextInput, TouchableOpacity, View } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
+import { SkillCard } from "./components/SkillCard";
+import { StyleSheet } from "react-native";
+
 
 interface SkillData {
   id:number
@@ -20,7 +23,7 @@ export  function Home() {
 
    // ['programa', 'react native', 'proximo item']
    // setMySkills(oldState => [...oldState, data]) 
-   setMySkills ([...mySkills, data])
+   newMySkills ([...mySkills, data])
   }
 
   return (
@@ -32,21 +35,12 @@ export  function Home() {
     placeholderTextColor='#555'
     onChangeText={setNewSkill} //
     />
-    
-    <TouchableOpacity style=      {styles.button} 
-    activeOpacity={0.5} 
-    onPress={handleAddNewSkill}
-    >
 
 
-      <Text style={styles.buttonText}>Add</Text>
-    </TouchableOpacity>
-
+  <Button title="Adicionar" onPress={handleAddNewSkill}/>
     {
       mySkills.map(skill => (
-        <TouchableOpacity>
-        <Text>{skill.name}</Text>
-        </TouchableOpacity>
+          <SkillCard />
       ))
     }
   
@@ -55,41 +49,24 @@ export  function Home() {
   )
 }
 
-const styles = StyleSheet.create({
+export const styles = StyleSheet.create({
   container: {
     flex:1,
-    BackgroundColor: '#121015',
-    paddingHorinzontal:20,
+    backgroundColor: '#121015',
+    paddingHorizontal:20, 
     paddingVertical:50
   },
   title: {
     color: '#fff'
-  }
+  },
   input: {
     backgroundColor:'#1f1e25',
     color: '#fff',
     fontSize:18,
     padding: Platform.OS === 'ios'? 15: 10,
-    MarginTop:30,
+    marginTop:30,
     borderRadius:7
-  }
-  button: {
-    backgroundColor:'#a370f7',
-    padding:15,
-    borderRadius:7,
-    alignItens: 'center'
-  }
-  buttonText: {
-    color: '#fff',
-
-  }
-  buttonSkill:{
- backgroundColor:'#1f1e25',
-    color: '#fff',
-    fontSize:18,
-    marginTop: 12,
-    borderRadius: 7
-
+    
   },
   textFooter: {
         alignSelf: 'flex-end',
